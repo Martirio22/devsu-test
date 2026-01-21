@@ -1,0 +1,77 @@
+.shell {
+  min-height: 100vh;
+  background: #fff;
+}
+
+.topbar {
+  height: 70px;
+  border-bottom: 1px solid #e6e6e6;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1b4f8b;
+}
+
+/* .body {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 70px);
+} */
+ .body {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+
+  /* hace que el área debajo del header tenga una altura fija real */
+  height: calc(100vh - 70px);
+
+  /* CLAVE: permite que los hijos (content) puedan scrollear */
+  min-height: 0;
+}
+
+/* .sidebar {
+  border-right: 1px solid #e6e6e6;
+  padding: 16px 0;
+} */
+ .sidebar {
+  border-right: 1px solid #e6e6e6;
+  padding: 16px 0;
+  overflow: auto;
+  min-height: 0;
+}
+
+
+.nav-item {
+  display: block;
+  padding: 18px 24px;
+  color: #333;
+  text-decoration: none;
+  border-top: 1px solid #f0f0f0;
+}
+
+.nav-item:last-child {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.nav-item.active {
+  font-weight: 700;
+}
+
+/* .content {
+  padding: 28px 32px;
+} */
+
+
+.content {
+  padding: 28px 32px;
+
+  /* scroll solo aquí cuando el contenido crezca */
+  overflow: auto;
+
+  /* CLAVE en layouts con grid/flex */
+  min-height: 0;
+}

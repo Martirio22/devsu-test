@@ -1,0 +1,37 @@
+.title { font-size: 44px; font-family: serif; margin: 0 0 18px; }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.search {
+  width: 420px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.btn {
+  background: #f3d200;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.table {
+  border: 1px solid #e6e6e6;
+  min-height: 420px;
+}
+
+.row {
+  height: 70px;
+  border-top: 1px solid #efefef;
+}
+
+.row.header { border-top: none; background: #fff; }
