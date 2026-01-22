@@ -1,1 +1,61 @@
-<p>cuentas works!</p>
+<h1 class="title">Cuentas</h1>
+
+<div class="toolbar">
+  <input class="search" placeholder="Buscar" [(ngModel)]="q" (input)="filtrar()" />
+  <button class="btn" (click)="nuevo()">Nuevo</button>
+</div>
+
+<section class="panel" *ngIf="showForm">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="grid">
+      <label>Número <input type="number" formControlName="numeroCuenta" /></label>
+
+      <label>
+        Tipo
+        <select formControlName="tipoCuenta">
+          <option value="">Seleccione</option>
+          <option>Ahorro</option>
+          <option>Corriente</option>
+        </select>
+      </label>
+
+      <label>Saldo Inicial <input type="number" formControlName="saldoInicial" /></label>
+
+      <label>
+        Cliente
+        <select formControlName="idPersonaCliente">
+          <option *ngFor="let c of clientes" [value]="c.idPersona">
+            {{ c.nombre }}
+          </option>
+        </select>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" formControlName="estado" /> Activa
+      </label>
+    </div>
+
+    <button class="btn">Guardar</button>
+  </form>
+</section>
+
+<div class="table">
+  <div class="row header">
+    <div>Número</div>
+    <div>Tipo</div>
+    <div>Saldo</div>
+    <div>Cliente</div>
+    <div></div>
+  </div>
+
+  <div class="row" *ngFor="let c of filtrados">
+    <div>{{ c.numeroCuenta }}</div>
+    <div>{{ c.tipoCuenta }}</div>
+    <div>{{ c.saldoInicial }}</div>
+    <div>{{ c.idPersonaCliente }}</div>
+    <div>
+      <button class="link" (click)="editar(c)">Editar</button>
+      <button class="link danger" (click)="eliminar(c.idCuenta)">Eliminar</button>
+    </div>
+  </div>
+</div>

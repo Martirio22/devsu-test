@@ -1,13 +1,68 @@
 <h1 class="title">Clientes</h1>
 
 <div class="toolbar">
-  <input class="search" placeholder="Buscar" />
-  <button class="btn">Nuevo</button>
+  <input class="search" placeholder="Buscar" [(ngModel)]="q" (input)="filtrar()" />
+  <button class="btn" (click)="nuevo()">Nuevo</button>
 </div>
 
+<div class="msg error" *ngIf="error">{{ error }}</div>
+<div class="msg info" *ngIf="info">{{ info }}</div>
+
+<!-- FORM -->
+<section class="panel" *ngIf="showForm">
+  <h3>{{ editId ? 'Editar Cliente' : 'Nuevo Cliente' }}</h3>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <div class="grid">
+      <label>Nombre <input formControlName="nombre" /></label>
+
+      <label>
+        Género
+        <select formControlName="genero">
+          <option value="">Seleccione</option>
+          <option>Masculino</option>
+          <option>Femenino</option>
+          <option>Otro</option>
+        </select>
+      </label>
+
+      <label>Edad <input type="number" formControlName="edad" /></label>
+      <label>Identificación <input formControlName="identificacion" /></label>
+      <label>Dirección <input formControlName="direccion" /></label>
+      <label>Teléfono <input formControlName="telefono" /></label>
+      <label>Cliente ID <input formControlName="clienteId" /></label>
+      <label>Contraseña <input type="password" formControlName="contrasena" /></label>
+
+      <label class="check">
+        <input type="checkbox" formControlName="estado" /> Activo
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="submit">Guardar</button>
+      <button class="btn ghost" type="button" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+</section>
+
+<!-- TABLA -->
 <div class="table">
-  <div class="row header"></div>
-  <div class="row"></div>
-  <div class="row"></div>
-  <div class="row"></div>
+  <div class="row header">
+    <div>Nombre</div>
+    <div>Identificación</div>
+    <div>ClienteId</div>
+    <div>Estado</div>
+    <div>Acciones</div>
+  </div>
+
+  <div class="row" *ngFor="let c of filtrados">
+    <div>{{ c.nombre }}</div>
+    <div>{{ c.identificacion }}</div>
+    <div>{{ c.clienteId }}</div>
+    <div>{{ c.estado ? 'Activo' : 'Inactivo' }}</div>
+    <div>
+      <button class="link" (click)="editar(c)">Editar</button>
+      <button class="link danger" (click)="eliminar(c.idPersona)">Eliminar</button>
+    </div>
+  </div>
 </div>

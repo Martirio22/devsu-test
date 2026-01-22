@@ -17,33 +17,19 @@
   color: #1b4f8b;
 }
 
-/* .body {
+.body {
   display: grid;
   grid-template-columns: 240px 1fr;
-  min-height: calc(100vh - 70px);
-} */
- .body {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-
-  /* hace que el área debajo del header tenga una altura fija real */
   height: calc(100vh - 70px);
-
-  /* CLAVE: permite que los hijos (content) puedan scrollear */
   min-height: 0;
 }
 
-/* .sidebar {
-  border-right: 1px solid #e6e6e6;
-  padding: 16px 0;
-} */
- .sidebar {
+.sidebar {
   border-right: 1px solid #e6e6e6;
   padding: 16px 0;
   overflow: auto;
   min-height: 0;
 }
-
 
 .nav-item {
   display: block;
@@ -61,17 +47,8 @@
   font-weight: 700;
 }
 
-/* .content {
-  padding: 28px 32px;
-} */
-
-
 .content {
   padding: 28px 32px;
-
-  /* scroll solo aquí cuando el contenido crezca */
   overflow: auto;
-
-  /* CLAVE en layouts con grid/flex */
   min-height: 0;
 }

@@ -1,1 +1,12 @@
-<p>reportes works!</p>
+<h1 class="title">Reportes</h1>
+
+<form [formGroup]="form" (ngSubmit)="consultar()">
+  <input type="date" formControlName="desde" />
+  <input type="date" formControlName="hasta" />
+  <input placeholder="ClienteId" formControlName="clienteId" />
+  <button class="btn">Consultar</button>
+</form>
+
+<button class="btn" (click)="descargar()" *ngIf="pdf">Descargar PDF</button>
+
+<pre>{{ resultado | json }}</pre>

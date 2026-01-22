@@ -1,1 +1,47 @@
-<p>movimientos works!</p>
+<h1 class="title">Movimientos</h1>
+
+<button class="btn" (click)="nuevo()">Nuevo</button>
+
+<div class="msg error" *ngIf="error">{{ error }}</div>
+
+<section class="panel" *ngIf="showForm">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <label>
+      Cuenta
+      <select formControlName="idCuenta">
+        <option *ngFor="let c of cuentas" [value]="c.idCuenta">
+          {{ c.numeroCuenta }}
+        </option>
+      </select>
+    </label>
+
+    <label>
+      Tipo
+      <select formControlName="tipoMovimiento">
+        <option>Deposito</option>
+        <option>Retiro</option>
+      </select>
+    </label>
+
+    <label>Valor <input type="number" formControlName="valor" /></label>
+
+    <button class="btn">Guardar</button>
+  </form>
+</section>
+
+<div class="table">
+  <div class="row header">
+    <div>Fecha</div>
+    <div>Cuenta</div>
+    <div>Tipo</div>
+    <div>Valor</div>
+  </div>
+
+  <div class="row" *ngFor="let m of data">
+    <div>{{ m.fecha }}</div>
+    <!-- <div>{{ m.idCuenta }}</div> -->
+    <div>{{ numeroCuenta(m.idCuenta) }}</div>
+    <div>{{ m.tipoMovimiento }}</div>
+    <div>{{ m.valor }}</div>
+  </div>
+</div>
